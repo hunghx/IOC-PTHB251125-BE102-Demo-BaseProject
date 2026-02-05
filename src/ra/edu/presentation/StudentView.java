@@ -9,8 +9,9 @@ import java.util.Scanner;
 
 public class StudentView {
     private static final IStudentService studentService = new StudentServiceImpl();
+
     public static void showMenu(Scanner scanner) {
-        while(true){
+        while (true) {
             System.out.println("-------------------STUDENT MENU------------------------");
             System.out.println("1. Hiển thị danh sách sinh vien ");
             System.out.println("2. Thêm mới sinh viên");
@@ -29,21 +30,24 @@ public class StudentView {
                 case 6:
                     sortListStudent();
                     break;
+                case 7:
+                    return;
             }
         }
     }
-    private static void showListStudent(){
-        List<Student> list =  studentService.findAll();
-        if(list.isEmpty()){
+
+    private static void showListStudent() {
+        List<Student> list = studentService.findAll();
+        if (list.isEmpty()) {
             System.out.println("Danh sách trống");
-        }else {
+        } else {
             for (Student student : list) {
                 student.displayData();
             }
         }
     }
 
-    private static void sortListStudent(){
+    private static void sortListStudent() {
         studentService.sort();
         System.out.println("---Danh sách sau khi sắp xếp là : ");
         showListStudent();
